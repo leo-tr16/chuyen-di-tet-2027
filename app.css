@@ -35,11 +35,7 @@ button:disabled{opacity:.55;cursor:default}
 
 main,footer{max-width:1160px;margin:0 auto;padding:0 20px}
 main{padding-top:28px}
-footer{padding-top:28px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-#tab{position:fixed;z-index:5;inset:auto 0 0;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
-#tab button{flex:1;color:var(--mut)}
-#tab [aria-current]{color:var(--go);background:#E6F0F8}
-#so{font-weight:400;margin-left:6px}
+footer{padding-top:28px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .bao{max-width:1160px;margin:0 auto;padding:14px 20px 0;color:var(--mut);font-size:14px}
 
 .dan{max-width:62ch;margin-top:10px}
@@ -60,7 +56,10 @@ footer{padding-top:28px;padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .days{list-style:none;margin:0;padding:0}
 .days li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .days b,.homnay b{display:block}
+.homnay span{display:block}
 .days span{font-size:14px;color:var(--mut);display:block}
+.days .ngu{color:var(--ink);font-weight:600;margin-top:2px}
+.homnay .ngu{font-weight:600;margin-top:6px}
 .di b.n{color:var(--go)}
 .nghi b.n{color:var(--rest)}
 .ve b.n{color:var(--back)}
@@ -73,45 +72,10 @@ footer{padding-top:28px;padding-bottom:calc(100px + env(safe-area-inset-bottom))
 .mai{margin:-8px 0 26px}
 .note{font-size:14px;color:var(--mut);max-width:80ch}
 
-.dau{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.ngay{position:sticky;top:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;margin:12px -20px 0;background:var(--bg);scrollbar-width:none}
-.ngay:empty{display:none}
-.ngay button{flex:none;min-height:44px;padding:0 14px;font-size:15px;background:#fff;border:1px solid var(--line)}
-.nhom{scroll-margin-top:66px;margin-top:20px}
-.nhom h2{font-size:19px}
-.nhom p{font-size:14px;color:var(--mut)}
-.luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px -12px 0}
-.luoi button{min-height:0;padding:0;border-radius:4px;aspect-ratio:1;background:#E1E6E9;overflow:hidden}
-.luoi img{display:block;width:100%;height:100%;object-fit:cover}
-.trong{text-align:center;padding:44px 22px}
-.trong p{margin-top:8px}
-.hang{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-#gui fieldset{border:0;padding:0;margin:12px 0 0}
-#gui input[type=date]{min-height:44px;padding:0 12px;border:1px solid #AEB8BF;border-radius:10px;font:inherit;color:inherit;background:#fff}
-progress{width:100%;height:10px;margin:14px 0 6px;accent-color:var(--go)}
-
-#xem{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#11181D;color:#fff}
-#xem[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-#xem::backdrop{background:#11181D}
-.xtren,.xduoi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 6px 6px 20px}
-.xduoi{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.xanh{min-height:0;touch-action:pan-y pinch-zoom}
-.xanh img{display:block;width:100%;height:100%;object-fit:contain}
-.xhoi{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
-.xhoi div{display:flex;gap:10px;margin-top:16px}
-.xhoi button{flex:1;border:1px solid #AEB8BF}
-.xhoi .nguy{background:#A3280C;border-color:#A3280C;color:#fff}
-
 @media(min-width:860px){
-#tab{position:static;max-width:1160px;margin:0 auto;padding:18px 20px 0;background:none;border:0;gap:8px}
-#tab button{flex:none;min-width:130px}
 footer{padding-bottom:40px}
 .the{padding:32px}
 .than{grid-template-columns:380px minmax(0,1fr);gap:32px}
 .map svg{max-height:none}
 .pm{grid-template-columns:1fr 1fr;gap:32px}
-.luoi{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin:12px 0 0;gap:6px}
-.xhoi{inset:auto auto 90px 50%;transform:translateX(-50%);width:420px;border-radius:16px}
 }
-@media(prefers-reduced-motion:no-preference){.luoi img{animation:hien .2s}@keyframes hien{from{opacity:0}}}
-#gui:not([hidden])~#album .trong{display:none}

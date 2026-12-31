@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Trang riêng</title>
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <form id="khoa" hidden>
@@ -28,30 +28,12 @@
 </form>
 
 <div id="trang" hidden>
-<nav id="tab" aria-label="Phần trang">
-<button type="button" data-tab="ke-hoach" aria-current="page">Kế hoạch</button>
-<button type="button" data-tab="anh">Ảnh<span id="so"></span></button>
-</nav>
 <p id="bao" class="bao" role="status" hidden></p>
 <main id="p-ke-hoach"></main>
-<main id="p-anh" hidden>
-<div class="dau"><div><h1>Ảnh chuyến đi</h1><p id="tong" class="mo"></p></div>
-<button type="button" id="them" class="chinh">Thêm ảnh</button></div>
-<input id="tep" type="file" accept="image/*" multiple hidden>
-<section id="gui" class="the" aria-live="polite" hidden></section>
-<div id="ngay" class="ngay" role="group" aria-label="Chuyển nhanh tới ngày"></div>
-<div id="album"></div>
-</main>
 <footer><button type="button" id="khoalai" class="phu">Khóa trang trên máy này</button></footer>
 </div>
 
-<dialog id="xem" aria-label="Xem ảnh">
-<div class="xtren"><span id="xchu"></span><button type="button" id="xdong">Đóng</button></div>
-<div class="xanh"><img id="ximg" alt=""></div>
-<div class="xduoi"><button type="button" id="xtruoc">Trước</button><button type="button" id="xxoa">Xóa ảnh</button><button type="button" id="xsau">Sau</button></div>
-<div id="xhoi" class="xhoi" hidden><p>Xóa ảnh này khỏi trang? Cả hai người sẽ không còn thấy ảnh.</p><div><button type="button" id="xgiu">Giữ lại</button><button type="button" id="xchac" class="nguy">Xóa ảnh</button></div></div>
-</dialog>
 <noscript>Trang cần bật JavaScript.</noscript>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
