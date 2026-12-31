@@ -23,7 +23,7 @@ $('hien').addEventListener('change',function(){$('mk').type=this.checked?'text':
 $('khoa').addEventListener('submit',function(ev){ev.preventDefault();if(!K)return;
  var b=$('mo');b.disabled=true;b.textContent='Đang mở...';$('loi').textContent='';
  suyKhoa($('mk').value).then(function(raw){return moKhoa(raw).then(function(){nhoMay=$('nho').checked;luu(KHOA,nhoMay?b64(raw):null);$('mk').value='';vao()})}).catch(function(){$('loi').textContent='Mật khẩu chưa đúng. Nhập đúng cả chữ hoa, chữ thường và ký hiệu.';$('mk').focus();$('mk').select()}).then(function(){b.disabled=false;b.textContent='Mở trang'})});
-$('khoalai').addEventListener('click',function(){luu(KHOA,null);luu(CAY,null);(window.caches?caches.delete(KHO):Promise.resolve()).catch(function(){}).then(function(){location.reload()})});
+$('khoalai').addEventListener('click',function(){luu(KHOA,null);luu('trang-rieng-khoa',null);luu(CAY,null);(window.caches?caches.delete(KHO):Promise.resolve()).catch(function(){}).then(function(){location.reload()})});
 
 /* ---------- GitHub ---------- */
 function api(duong,o){o=o||{};var h={Authorization:'Bearer '+C.token,Accept:o.tho?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
@@ -33,7 +33,7 @@ function api(duong,o){o=o||{};var h={Authorization:'Bearer '+C.token,Accept:o.th
   if(r.status===429||(r.status===403&&(r.headers.get('retry-after')||r.headers.get('x-ratelimit-remaining')==='0')))throw Loi('nhanh','GitHub đang giới hạn tốc độ. Chờ vài phút rồi thử lại.');
   throw Loi(r.status,'GitHub báo lỗi '+r.status)})}
 /* blob theo sha không bao giờ đổi nội dung nên lưu máy được mãi */
-function blob(sha,loai){var u=location.origin+'/_anh/'+sha;
+function blob(sha,loai){if(C.files&&C.files[sha]!=null)return Promise.resolve(new Blob([C.files[sha]],{type:loai}));var u=location.origin+'/_anh/'+sha;
  var kho=nhoMay&&window.caches?caches.open(KHO).catch(function(){return null}):Promise.resolve(null);
  return kho.then(function(c){return (c?c.match(u):Promise.resolve(null)).then(function(m){if(m)return m.blob();
   return api('git/blobs/'+sha,{tho:1}).then(function(r){return r.arrayBuffer()}).then(function(a){var b=new Blob([a],{type:loai});if(c)c.put(u,new Response(b)).catch(function(){});return b})})})}
@@ -152,16 +152,18 @@ function chuyen(t){[].forEach.call(document.querySelectorAll('#tab button'),func
 $('tab').addEventListener('click',function(e){var b=e.target.closest('button');if(b)chuyen(b.dataset.tab)});
 function ve2(){return keHoach().then(veAlbum,function(e){veAlbum();throw e})}
 var lanCuoi=0;
-function capNhat(){if(dangGui||!C)return Promise.resolve();lanCuoi=Date.now();var cu=JSON.stringify(cay);
+function capNhat(){if(dangGui||!C)return Promise.resolve();
+ if(!C.token){cay={};Object.keys(C.files).forEach(function(p){cay[p]=p});return keHoach().catch(function(){bao('Chưa đọc được kế hoạch. Tải lại trang.')})}
+ lanCuoi=Date.now();var cu=JSON.stringify(cay);
  return taiCay().then(function(){bao('');if(JSON.stringify(cay)!==cu||!$('p-ke-hoach').firstChild)return ve2()}).catch(function(e){var s=JSON.parse(doc(CAY)||'null');
   if(e.ma==='mang')bao(s?'Đang xem bản đã lưu lúc '+new Date(s.luc).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+' vì mất sóng.':'Mất sóng. Mở lại khi có mạng.');
   else if(e.ma===404)bao('Không thấy kho riêng. Kiểm tra lại khóa truy cập trên laptop.');else bao(e.message)})}
-function vao(){$('khoa').hidden=true;$('trang').hidden=false;var s=null;try{s=JSON.parse(doc(CAY)||'null')}catch(e){}
+function vao(){$('khoa').hidden=true;$('trang').hidden=false;$('tab').hidden=!C.token;if(!C.token)return capNhat();var s=null;try{s=JSON.parse(doc(CAY)||'null')}catch(e){}
  if(nhoMay&&s){cay=s.cay;datCay2();ve2().catch(function(){}).then(capNhat)}else capNhat()}
 function datCay2(){var l=doc(CAY);datCay();luu(CAY,l)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&C&&!$('xem').open&&$('gui').hidden&&Date.now()-lanCuoi>60000)capNhat()});
 
 if(!window.crypto||!crypto.subtle){hienKhoa('Trình duyệt này không mở được trang. Hãy dùng Safari hoặc Chrome bản mới.');$('mo').disabled=true;return}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-layKhoa().then(function(k){K=k;var r=doc(KHOA);if(!r)return hienKhoa();return moKhoa(u8(r)).then(function(){nhoMay=true;vao()},function(){luu(KHOA,null);hienKhoa()})}).catch(function(e){hienKhoa(e.ma==='chua'?'Trang chưa có khóa. Cần tạo khóa trên laptop trước.':'Chưa có mạng. Thử lại sau.')});
+layKhoa().then(function(k){K=k;var r=doc(KHOA)||doc('trang-rieng-khoa');if(!r)return hienKhoa();return moKhoa(u8(r)).then(function(){nhoMay=true;vao()},function(){luu(KHOA,null);luu('trang-rieng-khoa',null);hienKhoa()})}).catch(function(e){hienKhoa(e.ma==='chua'?'Trang chưa có khóa. Cần tạo khóa trên laptop trước.':'Chưa có mạng. Thử lại sau.')});
 })();
